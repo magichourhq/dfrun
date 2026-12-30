@@ -48,7 +48,7 @@ tar -xzf dfrun-macos-x86_64.tar.gz
 sudo mv dfrun /usr/local/bin/
 ```
 
-#### Linux
+#### Linux x86-64
 
 ```bash
 # Download and extract
@@ -57,18 +57,14 @@ tar -xzf dfrun-linux-x86_64.tar.gz
 sudo mv dfrun /usr/local/bin/
 ```
 
-#### Windows
-
-```powershell
-# Extract the archive and add to your PATH
-```
-
 ### From Source
 
-Reference https://www.rust-lang.org/tools/install to install `cargo` onto your system.
+Install Rust 1.80 or later with [rustup](https://www.rust-lang.org/tools/install). On Linux ARM64, use the source install.
 
 ```bash
-cargo install --git https://github.com/magichourhq/dfrun
+git clone https://github.com/magichourhq/dfrun
+cd dfrun
+cargo install --locked --path .
 ```
 
 ## Usage
@@ -127,26 +123,11 @@ ADD https://example.com/file.txt .
 
 ## Development
 
-Requirements:
-
-- Rust 1.70 or later
-- Cargo
-
-Setup:
+Use Rust 1.80 or later. In your local checkout, build and test with the dependencies in `Cargo.lock`.
 
 ```bash
-# Clone the repository after forking
-git clone https://github.com/magichourhq/dfrun
-cd dfrun
-
-# Install locally
-cargo install --path .
-
-# Build
-cargo build
-
-# Run tests
-cargo test
+cargo build --locked
+cargo test --locked
 ```
 
 ## Contributing
